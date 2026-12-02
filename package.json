@@ -1,0 +1,5 @@
+{
+  "name": "accessmeet", "version": "1.0.0", "private": true,
+  "scripts": {"postinstall": "npm ci --prefix client && npm ci --prefix server", "dev": "concurrently -k -n SERVER,CLIENT \"npm run dev --prefix server\" \"npm run dev --prefix client\"", "build": "npm run build --prefix client", "start": "npm start --prefix server", "test": "npm test --prefix server", "check": "npm run build && npm test"},
+  "devDependencies": {"concurrently": "9.1.2"}, "engines": {"node": ">=22"}
+}

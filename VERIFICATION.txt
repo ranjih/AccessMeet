@@ -1,0 +1,29 @@
+AccessMeet delivery verification — 2 December 2026
+
+COMPLETED
+- React/Tailwind production build: passed with Vite 6.4.6.
+- Node API/Socket.IO integration tests: 4 passed, 0 failed.
+- Malformed socket payloads rejected without crashing the server.
+- npm dependency audits: 0 reported vulnerabilities in root, client, and server at packaging time.
+- Fresh extraction of the ZIP followed by the documented root npm ci: passed; installs client and server automatically.
+- Browser: create room, join second participant, exchange chat both ways, load earlier chat on join, change high contrast/larger text settings, leave, and download transcript/chat.
+- Downloaded text file inspected: meeting title/code and both test messages present.
+- Two-browser WebRTC connection setup reached connected state with camera/microphone off.
+- ZIP integrity checked; no node_modules, npm cache, actual .env, or credentials included.
+
+VERIFICATION LIMITS
+- MongoDB is not installed in this build environment. API tests and the temporary browser preview used isolated test storage. Production requires MongoDB and has no in-memory fallback.
+- Real camera/microphone capture, screen capture, audible speech synthesis, live speech recognition, screen-reader usability, and calls across separate networks/TURN were not exercised here.
+- Browser layout was visually inspected at the available narrow viewport, not every device size.
+- This is a downloadable local application, not a deployed meeting service.
+- See TESTING.md for device-level acceptance checks and WINDOWS-SETUP.md for the full installation and deployment prerequisites.
+
+ENVIRONMENT
+Windows; Node.js 22.17.0; npm 10.9.2.
+Guest meeting model, six participants per room, 24-hour rooms, 12-hour maximum admitted session.
+Built client is included. Rebuild after changing client source.
+
+DEPENDENCIES
+Lockfiles are supplied for the root, client, and server.
+The ws override selects 8.23.0 to address the audit finding in the transitive Socket.IO client dependency; API/Socket.IO tests passed with this override.
+Audit results are point-in-time observations, not a security certification.
